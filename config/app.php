@@ -13,7 +13,14 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'Elang Nusa Bara'),
+
+    'short_name' => env('APP_SHORT_NAME', 'ENB'),
+
+    'csrf_protection' => (bool) env('CSRF_PROTECTION', true),
+
+    // Kunci library Enkripsi_url (sama dengan URL_ENCRYPT_KEY di CodeIgniter)
+    'url_encrypt_key' => env('URL_ENCRYPT_KEY', '3319050512930001'),
 
     /*
     |--------------------------------------------------------------------------
@@ -65,7 +72,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => env('APP_TIMEZONE', 'Asia/Jakarta'),
 
     /*
     |--------------------------------------------------------------------------
@@ -101,7 +108,7 @@ return [
 
     'previous_keys' => [
         ...array_filter(
-            explode(',', env('APP_PREVIOUS_KEYS', ''))
+            explode(',', (string) env('APP_PREVIOUS_KEYS', ''))
         ),
     ],
 
@@ -114,7 +121,7 @@ return [
     | manage Laravel's "maintenance mode" status. The "cache" driver will
     | allow maintenance mode to be controlled across multiple machines.
     |
-    | Supported drivers: "file", "cache"
+    | Supported drivers: "file", "cache", "array"
     |
     */
 
